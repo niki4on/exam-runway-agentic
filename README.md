@@ -25,6 +25,9 @@ All writes are visible on the page and can be edited there. There is no irrevers
 ## Other agent sites can call it
 `preview_plan` is shared through the action bridge. Any agentic site (a school, a course page) can call the network `https://niki4on.github.io/exam-runway-agentic/exam_runway` and get a plan for an exam date and topics. It reads no visitor data.
 
+## For judges: how the key works
+The site ships **no API key**, and the host never pays for model calls. The assistant needs a key that the visitor provides in **AI model settings**: paste an own key (Otari, OpenRouter, Groq, Google AI Studio, OpenAI or any OpenAI-compatible provider), or use **Connect with OpenRouter** / **Connect with Otari**, which approve a key for this site without copying it. The key stays in the visitor's browser (localStorage for this origin; on localhost also a cookie) and is sent only to the chosen provider. Without a key the page still works fully: form, plan, ticks, calendar export. Hackathon registrants can also claim free Otari credits (see the challenge README).
+
 ## Try it
 1. Open the live site, open **AI model settings**, pick a provider and paste your own key (or use Connect with OpenRouter / Otari).
 2. Ask: "My biology exam is on 2027-01-25. Topics: cells 2h, genetics 3h, ecology 1h. 60 minutes a day, 5 days a week. Make my plan."
