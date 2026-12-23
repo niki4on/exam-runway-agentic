@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "exam_runway",
+      "front_man": "exam_runway_assistant",
+      "aliases": [
+        "exam_runway",
+        "exam_runway_assistant"
+      ],
+      "url": "exam_runway"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

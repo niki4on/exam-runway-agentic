@@ -1,0 +1,68 @@
+{
+  "brand": "Exam Runway Assistant",
+  "networks": [
+    {
+      "name": "exam_runway",
+      "front_man": "exam_runway_assistant",
+      "hocon": "./exam_runway.network.json",
+      "description": "Tell me your exam date and topics, and I will build your study plan.",
+      "tags": ["agentified-website", "education"],
+      "sample_queries": [
+        "Which days do I study if my exam is on 2027-02-10 and I can do 45 minutes a day?",
+        "My biology exam is on 2027-02-10. Topics: cells 2h, genetics 3h, ecology 1h. 60 minutes a day, 5 days a week. Make my plan.",
+        "Mark the first genetics session as done.",
+        "Can you book me a tutor?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "exam_runway",
+    "front_man": "exam_runway_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f6feb"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "exam_runway",
+        "front_man": "exam_runway_assistant",
+        "aliases": ["exam_runway", "exam_runway_assistant"],
+        "url": "exam_runway"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_planner_state", "preview_plan", "set_exam_details", "set_topics", "make_plan", "mark_session"]
+  }
+}

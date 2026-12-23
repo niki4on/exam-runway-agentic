@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exam Runway: study plan from your exam date</title>
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="script.js"></script>
+<script type="module" src="site.js"></script>
+</head><body>
+<header><h1>Exam Runway</h1><p class="sub">Enter your exam date and topics, or just tell the assistant below. Get a day-by-day plan with spaced reviews.</p></header>
+<main>
+<form class="card noprint" id="f" onsubmit="return false">
+<label for="name">Exam name</label><input id="name" value="My exam">
+<div class="row"><div><label for="exam">Exam date</label><input id="exam" type="date"></div>
+<div><label for="mins">Minutes per day</label><input id="mins" type="number" min="15" max="480" step="15" value="60"></div></div>
+<label for="dpw">Study days per week</label><input id="dpw" type="number" min="1" max="7" value="5">
+<label for="topics">Topics (one per line, add "| 2h" for the hours you need)</label>
+<textarea id="topics" placeholder="Cell structure | 1.5h&#10;Genetics | 2h&#10;Evolution | 1h"></textarea>
+<button id="go" type="button">Make my plan</button> <button class="sec" id="ics" type="button">Download calendar (.ics)</button> <button class="sec" id="prt" type="button">Print</button>
+</form>
+<section class="card" id="plan-out" aria-live="polite"><p>Your plan appears here.</p></section>
+</main>
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask Exam Runway</h2>
+  <p>Tell the assistant your exam date and topics, and it fills in the form and builds the plan. It can also tick sessions you finished.</p>
+  <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Nothing here cannot be undone: every change can be edited on the page.</p>
+  <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+<footer>The plan and your ticks are saved only in this browser. The assistant runs in your browser with your own AI key; the site does not pay for or see your calls. Spaced reviews 1, 3 and 7 days after first study are a rule of thumb, not tuned on data.</footer>
+</body></html>

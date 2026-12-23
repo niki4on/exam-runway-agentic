@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "exam_runway"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}
